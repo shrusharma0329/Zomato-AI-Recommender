@@ -42,9 +42,20 @@ export async function fetchMetadata(): Promise<MetadataResponse> {
   return data;
 }
 
+/** Build request body to match backend UserPreferences schema exactly. */
+function buildRecommendRequestBody(prefs: UserPreferences): Record<string, string | number> {
+  return {
+    place: prefs.place ?? "",
+    cuisine: prefs.cuisine ?? "",
+    price: prefs.price ?? "",
+    rating: typeof prefs.rating === "number" ? prefs.rating : parseFloat(String(prefs.rating)) || 0,
+  };
+}
+
 export async function fetchRecommendations(
   prefs: UserPreferences
 ): Promise<RecommendationResponse> {
-  const { data } = await api.post<RecommendationResponse>("/recommend", prefs);
+  const body = buildRecommendRequestBody(prefs);
+  const { data } = await api.post<RecommendationResponse>("/recommend", body);
   return data;
 }
