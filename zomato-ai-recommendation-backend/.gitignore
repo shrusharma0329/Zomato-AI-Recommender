@@ -1,0 +1,9 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+# data/processed/ — committed to repo for fast Render deploys
+.ruff_cache/
