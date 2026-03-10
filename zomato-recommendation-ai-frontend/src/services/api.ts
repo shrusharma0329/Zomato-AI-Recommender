@@ -1,6 +1,8 @@
 import axios from "axios";
 
-const BACKEND_URL = import.meta.env.VITE_API_URL || "/api";
+const BACKEND_URL =
+  import.meta.env.VITE_API_URL ||
+  (import.meta.env.PROD ? "https://zomato-yq7h.onrender.com" : "/api");
 
 const api = axios.create({
   baseURL: BACKEND_URL,
